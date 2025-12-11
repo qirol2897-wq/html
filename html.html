@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasturlash Kodlari Kutubxonasi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eef2f5}
+header{background:#1e293b;color:#fff;padding:20px;text-align:center}
+nav{background:#334155;display:flex;justify-content:center;flex-wrap:wrap}
+nav button{border:none;background:none;color:#fff;padding:12px 16px;cursor:pointer}
+nav button.active{background:#2563eb;border-radius:6px}
+.container{max-width:1200px;margin:auto;padding:15px}
+.search{width:100%;padding:12px;font-size:15px;margin-bottom:15px;border-radius:6px;border:1px solid #ccc}
+.card{background:#fff;padding:15px;margin-bottom:15px;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.1)}
+.card h3{margin:0 0 6px}
+.card p{color:#555;margin:0 0 10px;font-size:14px}
+pre{background:#0f172a;color:#00ff90;padding:12px;border-radius:6px;overflow:auto;font-size:13px}
+.copy{margin-top:8px;padding:8px 14px;border:none;background:#2563eb;color:#fff;border-radius:6px;cursor:pointer}
+footer{background:#cbd5e1;text-align:center;padding:12px;font-size:13px}
+@media(max-width:600px){pre{font-size:12px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Dasturlash Kodlari Kutubxonasi</h1>
+<p>20+ HTML, CSS va JavaScript amaliy misollari</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('html',this)">HTML</button>
+<button onclick="show('css',this)">CSS</button>
+<button onclick="show('js',this)">JavaScript</button>
+</nav>
+
+<div class="container">
+<input class="search" id="search" placeholder="Qidirish..." onkeyup="render()">
+<div id="content"></div>
+</div>
+
+<footer>© 2025 | Amaliy kodlar</footer>
+
+<script>
+const data={
+
+html:[
+{title:"HTML skelet",desc:"Asosiy HTML",code:`<!DOCTYPE html><html><body></body></html>`},
+{title:"Sarlavha",desc:"h1 ishlatish",code:`<h1>Salom</h1>`},
+{title:"Paragraf",desc:"Matn",code:`<p>Text</p>`},
+{title:"Havola",desc:"Link",code:`<a href="#">Link</a>`},
+{title:"Rasm",desc:"Img",code:`<img src="img.jpg">`},
+{title:"Forma",desc:"Form",code:`<form></form>`},
+{title:"Input",desc:"Matn kiritish",code:`<input type="text">`},
+{title:"Button",desc:"Tugma",code:`<button>Bos</button>`},
+{title:"Ro‘yxat",desc:"UL",code:`<ul><li>A</li></ul>`},
+{title:"Jadval",desc:"Table",code:`<table><tr><td>A</td></tr></table>`},
+{title:"Section",desc:"Bo‘lim",code:`<section></section>`},
+{title:"Div",desc:"Block",code:`<div></div>`},
+{title:"Span",desc:"Inline",code:`<span>Text</span>`},
+{title:"Audio",desc:"Audio",code:`<audio controls></audio>`},
+{title:"Video",desc:"Video",code:`<video controls></video>`},
+{title:"Header",desc:"Header",code:`<header></header>`},
+{title:"Footer",desc:"Footer",code:`<footer></footer>`},
+{title:"Main",desc:"Main",code:`<main></main>`},
+{title:"Nav",desc:"Navigatsiya",code:`<nav></nav>`},
+{title:"Textarea",desc:"Katta input",code:`<textarea></textarea>`}
+],
+
+css:[
+{title:"Rang",desc:"Text rang",code:`p{color:red}`},
+{title:"Fon",desc:"Background",code:`body{background:#f1f5f9}`},
+{title:"Font",desc:"Shrift",code:`h1{font-size:32px}`},
+{title:"Center",desc:"Markaz",code:`.box{text-align:center}`},
+{title:"Flex",desc:"Flex",code:`.flex{display:flex}`},
+{title:"Grid",desc:"Grid",code:`.grid{display:grid}`},
+{title:"Padding",desc:"Ichki joy",code:`div{padding:10px}`},
+{title:"Margin",desc:"Tashqi joy",code:`div{margin:10px}`},
+{title:"Border",desc:"Chegara",code:`div{border:1px solid}`},
+{title:"Radius",desc:"Yumaloqlash",code:`.box{border-radius:10px}`},
+{title:"Shadow",desc:"So‘ya",code:`.card{box-shadow:0 0 5px}`},
+{title:"Display none",desc:"Yashirish",code:`.hide{display:none}`},
+{title:"Width",desc:"Kenglik",code:`.box{width:100px}`},
+{title:"Height",desc:"Balandlik",code:`.box{height:100px}`},
+{title:"Hover",desc:"Hover",code:`button:hover{opacity:.7}`},
+{title:"Align",desc:"Text align",code:`p{text-align:center}`},
+{title:"Position",desc:"Position",code:`.box{position:absolute}`},
+{title:"Overflow",desc:"Scroll",code:`.box{overflow:auto}`},
+{title:"Z-index",desc:"Qatlam",code:`.box{z-index:2}`},
+{title:"Cursor",desc:"Kursor",code:`button{cursor:pointer}`}
+],
+
+js:[
+{title:"Alert",desc:"Xabar",code:`alert("Salom")`},
+{title:"Console",desc:"Log",code:`console.log("Test")`},
+{title:"Variable",desc:"O‘zgaruvchi",code:`let a=10`},
+{title:"If",desc:"Shart",code:`if(a>5){}`},
+{title:"For",desc:"Loop",code:`for(let i=0;i<5;i++){} `},
+{title:"Function",desc:"Funksiya",code:`function test(){}`},
+{title:"Arrow",desc:"Arrow fn",code:`()=>{}`},
+{title:"Click",desc:"Click",code:`btn.onclick=()=>{}`},
+{title:"DOM",desc:"DOM",code:`document.body.style.color="red"`},
+{title:"Timeout",desc:"Timeout",code:`setTimeout(()=>{},1000)`},
+{title:"Interval",desc:"Interval",code:`setInterval(()=>{},1000)`},
+{title:"Random",desc:"Random",code:`Math.random()`},
+{title:"Date",desc:"Date",code:`new Date()`},
+{title:"JSON",desc:"JSON",code:`JSON.parse("{}")`},
+{title:"Reload",desc:"Reload",code:`location.reload()`},
+{title:"Event",desc:"Listener",code:`addEventListener("click",()=>{})`},
+{title:"Array",desc:"Array",code:`let a=[]`},
+{title:"Push",desc:"Array push",code:`a.push(1)`},
+{title:"Map",desc:"Array map",code:`a.map(x=>x)`},
+{title:"Query",desc:"Select",code:`document.querySelector("div")`}
+]
+};
+
+let current="html";
+
+function show(t,b){
+ current=t;
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ search.value="";
+ render();
+}
+
+function render(){
+ let q=search.value.toLowerCase();
+ let out="";
+ data[current].forEach(i=>{
+  if(i.title.toLowerCase().includes(q)||i.desc.toLowerCase().includes(q)||i.code.toLowerCase().includes(q)){
+   out+=`<div class="card"><h3>${i.title}</h3><p>${i.desc}</p><pre>${i.code.replace(/</g,"&lt;")}</pre><button class="copy" onclick="copy(this)">Copy</button></div>`;
+  }
+ });
+ content.innerHTML=out||"<p>Kod topilmadi</p>";
+}
+
+function copy(b){
+ navigator.clipboard.writeText(b.previousElementSibling.innerText);
+ alert("Kod nusxa olindi");
+}
+render();
+</script>
+
+</body>
+</html>
